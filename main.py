@@ -4,7 +4,7 @@ import logging
 from pyrogram import Client, filters
 from pyrogram.errors import RPCError
 
-# ========== 配置区 ==========
+# ========== Настройки скрипта ==========
 API_ID = int(os.getenv("TG_API_ID"))
 API_HASH = os.getenv("TG_API_HASH")
 SESSION_NAME = os.getenv("TG_SESSION_NAME", "spare")
