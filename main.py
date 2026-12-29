@@ -9,10 +9,10 @@ API_ID = int(os.getenv("TG_API_ID"))
 API_HASH = os.getenv("TG_API_HASH")
 SESSION_NAME = os.getenv("TG_SESSION_NAME", "spare")
 
-# 目标群组：填群组 ID（负数）或 @username
+# Целевая Группа：Введите ID（Отриц. Число）или @username
 TARGET_CHAT = os.getenv("TG_TARGET_CHAT")
 
-# 按钮文字，必须和机器人发的完全一致
+# Текст кнопки должен в точности совпадать с текстом, отправленным роботом
 BUTTON_TEXT = os.getenv("TG_BUTTON_TEXT", "Забрать")
 
 # 消息文字里必须包含的关键词（可选，留空则只匹配按钮）
