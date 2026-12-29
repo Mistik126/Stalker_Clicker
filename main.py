@@ -15,10 +15,10 @@ TARGET_CHAT = os.getenv("TG_TARGET_CHAT")
 # Текст кнопки должен в точности совпадать с текстом, отправленным роботом
 BUTTON_TEXT = os.getenv("TG_BUTTON_TEXT", "Забрать")
 
-# 消息文字里必须包含的关键词（可选，留空则只匹配按钮）
+# Ключевые слова, которые должны быть включены в текст сообщения (необязательно, если оставить это поле пустым, то будет соответствовать только кнопка)
 KEYWORD = os.getenv("TG_KEYWORD", "Артефакт")
 
-# ========== 日志 ==========
+# ========== Журнал Учёта Пидорасов ==========
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
@@ -35,8 +35,8 @@ app = Client(
 
 @app.on_message(filters.group & filters.incoming)
 async def auto_click(client: Client, message):
-    """监听群组消息，发现目标按钮就点"""
-    # 1. 只处理机器人发的消息
+    """Прослушка группы, нажимаем нужную кпопку"""
+    # 1. 
     if not message.from_user or not message.from_user.is_bot:
         return
 
