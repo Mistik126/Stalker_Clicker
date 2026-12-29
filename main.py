@@ -36,20 +36,20 @@ app = Client(
 @app.on_message(filters.group & filters.incoming)
 async def auto_click(client: Client, message):
     """Прослушка группы, нажимаем нужную кпопку"""
-    # 1. 
+    # 1. Реагируем только на ботов
     if not message.from_user or not message.from_user.is_bot:
         return
 
-    # 2. 检查文字关键词（如果配置了）
+    # 2. ключевые слова в тексте（если есть）
     text = message.text or message.caption or ""
     if KEYWORD and KEYWORD.lower() not in text.lower():
         return
 
-    # 3. 检查有没有 inline 键盘
+    # 3. Проверяем наличие inline кнопок
     if not message.reply_markup or not message.reply_markup.inline_keyboard:
         return
 
-    # 4. 遍历所有按钮，找“Забрать”
+    # 4. Из кнопок выбрать “Забрать”
     for row in message.reply_markup.inline_keyboard:
         for button in row:
             if button.text and button.text.strip() == BUTTON_TEXT and button.callback_data:
@@ -59,20 +59,20 @@ async def auto_click(client: Client, message):
                         message_id=message.id,
                         callback_data=button.callback_data,
                     )
-                    log.info(f"✅ 已点击「{BUTTON_TEXT}」| msg_id={message.id} | chat={message.chat.id}")
+                    log.info(f"✅ Прожал「{BUTTON_TEXT}」| msg_id={message.id} | chat={message.chat.id}")
                 except RPCError as e:
-                    log.error(f"❌ 点击失败: {e}")
+                    log.error(f"❌ Ошибка Нажатия: {e}")
                 except Exception as e:
-                    log.error(f"❌ 未知错误: {e}")
-                return  # 一条消息只点一次
+                    log.error(f"❌ Неизвестная Ошибка: {e}")
+                return  # Что бы нажималось только один раз
 
 
 async def main():
-    log.info("🚀 启动 userbot，开始监听...")
+    log.info("🚀 Включаю userbot，слушаю...")
     async with app:
         me = await app.get_me()
-        log.info(f"登录账号: {me.first_name} (ID: {me.id})")
-        # 保持运行
+        log.info(f"Вход в учетку: {me.first_name} (ID: {me.id})")
+        # Продолжаем исполнять
         await asyncio.Event().wait()
 
 
